@@ -14,8 +14,8 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 # Auto-detect project files from the single .kicad_pro
-mapfile -t pro_files < <(ls *.kicad_pro 2>/dev/null)
-if [ "${#pro_files[@]}" -eq 0 ]; then
+pro_files=( *.kicad_pro )
+if [ ! -e "${pro_files[0]}" ]; then
     echo "error: no .kicad_pro file found in $(pwd)" >&2
     exit 2
 fi
